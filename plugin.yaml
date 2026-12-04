@@ -1,0 +1,7 @@
+name: browser-upload
+version: "3.0.0"
+description: "Native Hermes browser-cdp file upload tool. Inspect browser file inputs and attach local files over CDP, without shell scripts, OS dialogs, SCP or message submission."
+author: "Yuri Cunha"
+provides_tools:
+  - browser_upload
+license: "MIT"
