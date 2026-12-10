@@ -2,6 +2,16 @@
 
 A native browser-cdp tool for inspecting file inputs and attaching explicitly authorized local files to an existing Chromium session over CDP. It never navigates, clicks Send, submits forms or reloads pages. Attaching can transmit file contents immediately.
 
+## Purpose and use cases
+
+Provide a native, bounded file-upload workflow for browser-driven tasks without relying on shell snippets, operating-system dialogs, or a second browser. The operator controls allowed roots and file access.
+
+Typical use cases:
+
+- Attach an approved screenshot to a browser-based support conversation.
+- Supply a local report to an existing upload form, leaving form submission to a separate authorized action.
+- Inspect the available file inputs before choosing a target.
+
 ## Requirements and installation
 
 Linux (descriptor verification via procfs), Node.js 22+, and a compatible Hermes Agent with native plugin registration and configured browser.cdp_url.
