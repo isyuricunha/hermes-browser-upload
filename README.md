@@ -14,11 +14,11 @@ Typical use cases:
 
 ## Requirements and installation
 
-Linux (descriptor verification via procfs), Node.js 22+, and a compatible Hermes Agent with native plugin registration and configured browser.cdp_url.
+Linux (descriptor verification via procfs), Node.js 22+, and Hermes Agent 1.0.0 or a compatible later 1.x release with native plugin registration and configured `browser.cdp_url`.
 
-    hermes plugins install isyuricunha/hermes-browser-upload --enable
+    hermes plugins install isyuricunha/hermes-browser-upload --no-enable
 
-Run npm ci --ignore-scripts in the installed plugin directory to install the pinned Playwright dependency. Hermes' native plugin manager installs Python packages, not npm packages. Run the plugin doctor. Set explicit private operator-controlled roots before using attach:
+Run `npm ci --ignore-scripts` in the installed plugin directory in the target Hermes profile to install the pinned Playwright dependency. Hermes manages Python plugin dependencies, not npm packages. Set explicit private operator-controlled roots before enabling the plugin:
 
     plugins:
       entries:
@@ -28,6 +28,15 @@ Run npm ci --ignore-scripts in the installed plugin directory to install the pin
               - /absolute/path/to/approved/uploads
 
 No directories are implicitly authorized. Use a dedicated folder for approved files; do not authorize your whole home, credential stores or system directories. Roots and local files must be absolute, existing paths. Hidden paths, traversal, native credential paths, files outside the approved roots and non-regular files are blocked. Linux file descriptors are verified before bounded reads.
+
+Once the dependencies and allowed roots are configured, run:
+
+```bash
+hermes plugins enable browser-upload
+hermes plugins doctor browser-upload --ci
+```
+
+Follow Hermes' activation report; start a new session if the tool registration is deferred. For a Git-installed plugin, run `hermes plugins update browser-upload`, then refresh the pinned npm dependencies with `npm ci --ignore-scripts` in the installed plugin directory.
 
 ## Usage
 
